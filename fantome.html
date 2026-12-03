@@ -236,6 +236,48 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
 .hw-sbtn{padding:14px 30px;border-radius:14px;border:none;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin:0 6px;}
 .hw-sbtn.prim{background:#f9a825;color:#06000f;}
 .hw-sbtn.sec{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#ccc;}
+
+/* ══ MODULE ANNOTATION TEXTE ══ */
+#at-config{display:block;}
+.at-title{font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:6px;text-align:center;}
+.at-sub{color:var(--muted);text-align:center;margin-bottom:36px;font-size:.88rem;}
+.at-inp-row{display:flex;gap:10px;margin-bottom:18px;}
+.at-inp-row input{flex:1;padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:1.3rem;font-family:inherit;transition:border-color .2s;}
+.at-inp-row input:focus{outline:none;border-color:var(--accent);}
+.at-inp-row button{padding:14px 24px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;}
+.at-modes{display:flex;gap:12px;margin-bottom:12px;justify-content:center;flex-wrap:wrap;}
+.at-mode-btn{padding:11px 26px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;transition:all .2s;}
+.at-mode-btn.on{border-color:var(--accent);color:var(--accent);background:rgba(92,156,255,.08);}
+.at-mode-btn.on-dg{border-color:#f9a825;color:#f9a825;background:rgba(249,168,37,.08);}
+.at-hint{text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:16px;min-height:1.2em;}
+.at-editor-wrap{min-height:120px;display:flex;align-items:center;justify-content:center;margin:4px 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 12px;overflow-x:auto;}
+.at-editor-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;}
+.at-tile{display:inline-flex;align-items:center;justify-content:center;font-weight:900;border-radius:12px;border:2.5px solid;user-select:none;flex-shrink:0;}
+.at-gap{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;border-radius:6px;transition:background .18s;-webkit-tap-highlight-color:transparent;flex-shrink:0;}
+.at-gap:active{background:rgba(255,255,255,.1);}
+.at-gap::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18);}
+.at-gap.syl::before{position:absolute;top:12%;bottom:12%;width:3px;height:auto;border-radius:2px;background:#5c9cff;}
+.at-gap.dg::before{position:absolute;bottom:10%;left:10%;right:10%;height:28%;border:2.5px solid #f9a825;border-top:none;border-radius:0 0 40px 40px;width:auto;background:transparent;}
+.at-syl{display:inline-flex;align-items:flex-end;vertical-align:bottom;}
+.at-dl{display:inline-block;font-weight:900;line-height:1.1;}
+.at-dg{display:inline-flex;flex-direction:column;align-items:stretch;}
+.at-dg-letters{display:flex;}
+.at-dg-arc{display:block;border:3px solid currentColor;border-top:none;border-radius:0 0 60px 60px;margin:4px 1px 0;}
+.at-syl-sep{display:inline-block;}
+.at-preview-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;margin:0 0 16px;}
+.at-preview-wrap .at-dl{font-size:2.8rem;}
+.at-preview-wrap .at-dg-arc{height:10px;border-width:3px;}
+.at-preview-wrap .at-syl-sep{width:14px;}
+.at-launch-row{display:flex;gap:12px;justify-content:center;}
+.at-btn-launch{padding:15px 44px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.at-btn-reset{padding:15px 24px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;font-family:inherit;}
+#at-fs{position:fixed;inset:0;background:#0a0e17;z-index:200;flex-direction:column;align-items:center;justify-content:center;}
+#at-fs-word{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:0 24px;}
+#at-fs-word .at-syl-sep{width:0.25em;}
+#at-fs-word .at-dg-arc{border-width:0.055em;height:0.2em;border-radius:0 0 60px 60px;margin:0.06em 0.02em 0;}
+#at-btn-fs-quit{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 16px;color:#aaa;cursor:pointer;font-family:inherit;font-size:.85rem;}
+#at-btn-fs-quit:hover,#at-btn-fs-quit:active{color:#fff;}
+
 </style>
 </head>
 <body>
@@ -264,6 +306,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
       <span class="home-card-icon">🎃</span>
       <div class="home-card-name">La Lumière d’Halloween</div>
       <div class="home-card-desc">Explore l’obscurité à la lampe torche — lettres, syllabes ou mots</div>
+    </div>
+    <div class="home-card" style="border-color:rgba(129,212,250,.3);" onclick="showView('at-config')">
+      <span class="home-card-icon">✏️</span>
+      <div class="home-card-name">Annoter un mot</div>
+      <div class="home-card-desc">Syllabes en couleur et digraphes — affichage plein écran pour le TNI</div>
     </div>
   </div>
 </div>
@@ -876,12 +923,12 @@ function downloadCameraText(){
 }
 // ══ NAVIGATION ══
 function showView(id){
-  var views=['home','ge-config','ge-fs','pl-config','pl-exercice','lm-config','hw-config','hw-exercice'];
+  var views=['home','ge-config','ge-fs','pl-config','pl-exercice','lm-config','hw-config','hw-exercice','at-config','at-fs'];
   views.forEach(function(v){
     var el=document.getElementById(v);
     if(!el)return;
     if(v===id){
-      el.style.display=(v==='home'||v==='pl-exercice'||v==='ge-fs')?'flex':'block';
+      el.style.display=(v==='home'||v==='pl-exercice'||v==='ge-fs'||v==='at-fs')?'flex':'block';
     } else {
       el.style.display='none';
     }
@@ -1494,6 +1541,157 @@ function hwQuitter(){
   showView('hw-config');
 }
 
+
+// MODULE ANNOTATION TEXTE
+var atText='',atMode='syllabe';
+var atSylBreaks=new Set(),atDigraphs=new Set();
+var AT_COLORS=['#e53935','#1565c0','#2e7d32','#ef6c00','#6a1b9a'];
+var AT_BG=['rgba(229,57,53,.13)','rgba(21,101,192,.13)','rgba(46,125,50,.13)','rgba(239,108,0,.13)','rgba(106,27,154,.13)'];
+function atSetMode(m){
+  atMode=m;
+  document.getElementById('at-btn-syl').className='at-mode-btn'+(m==='syllabe'?' on':'');
+  document.getElementById('at-btn-dg').className='at-mode-btn'+(m==='digraphe'?' on-dg':'');
+  document.getElementById('at-hint').textContent=m==='syllabe'
+    ?'Tapez entre les lettres pour placer les coupures de syllabes'
+    :'Tapez entre deux lettres pour les relier en digraphe (ch, ou, an…)';
+}
+function atAnalyse(){
+  var v=document.getElementById('at-input').value.trim();
+  if(!v)return;
+  atText=v;atSylBreaks=new Set();atDigraphs=new Set();
+  atAutoDetect();
+  atRenderEditor();
+}
+function atAutoDetect(){
+  // Détection automatique des digraphes et syllabes
+  var letters=atText.toLowerCase().split('');
+  var n=letters.length;
+
+  // 1. Digraphes fréquents (trigraphes en premier)
+  var AUTO_DG=['eau','ch','gn','ph','ou','oi','au','ai','ei','eu'];
+  var i=0;
+  while(i<n){
+    var matched=false;
+    for(var di=0;di<AUTO_DG.length;di++){
+      var d=AUTO_DG[di];
+      if(i+d.length<=n&&letters.slice(i,i+d.length).join('')===d){
+        for(var g=i;g<i+d.length-1;g++)atDigraphs.add(g);
+        i+=d.length;matched=true;break;
+      }
+    }
+    if(!matched)i++;
+  }
+
+  // 2. Construire des unités (lettres groupées par digraphes)
+  var VOWELS='aeiouyàâèéêëîïôùûüÿœæ';
+  var units=[];
+  i=0;
+  while(i<n){
+    var uEnd=i;
+    while(uEnd<n-1&&atDigraphs.has(uEnd))uEnd++;
+    var hasV=false;
+    for(var j=i;j<=uEnd;j++)if(VOWELS.indexOf(letters[j])>=0){hasV=true;break;}
+    units.push({s:i,e:uEnd,v:hasV});
+    i=uEnd+1;
+  }
+
+  // 3. Noyaux vocaliques
+  var nuclei=[];var uk=0;
+  while(uk<units.length){
+    if(units[uk].v){var ns=uk;while(uk<units.length&&units[uk].v)uk++;nuclei.push({su:ns,eu:uk-1});}
+    else uk++;
+  }
+
+  // 4. Découpage syllabique
+  for(var k=0;k<nuclei.length-1;k++){
+    var vEndU=nuclei[k].eu;var vNextU=nuclei[k+1].su;
+    var cons=[];
+    for(var u=vEndU+1;u<vNextU;u++)cons.push(units[u]);
+    var nc=cons.length;
+    var vEndChar=units[vEndU].e;
+    if(nc===1){
+      atSylBreaks.add(vEndChar);
+    }else if(nc===2){
+      var c1=letters[cons[0].s],c2=letters[cons[1].s];
+      var insep=(c2==='l'||c2==='r')&&c1!=='l'&&c1!=='r'&&c1!=='m'&&c1!=='n';
+      if(insep)atSylBreaks.add(vEndChar);
+      else atSylBreaks.add(cons[0].e);
+    }else if(nc>=3){
+      atSylBreaks.add(cons[0].e);
+    }
+  }
+}
+function atTapGap(i){
+  if(atMode==='syllabe'){
+    if(atSylBreaks.has(i))atSylBreaks.delete(i);
+    else{atSylBreaks.add(i);atDigraphs.delete(i);}
+  }else{
+    if(atDigraphs.has(i))atDigraphs.delete(i);
+    else{atDigraphs.add(i);atSylBreaks.delete(i);}
+  }
+  atRenderEditor();
+}
+function atReset(){atSylBreaks=new Set();atDigraphs=new Set();atRenderEditor();}
+function atEsc(c){return c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c;}
+function atRenderEditor(){
+  var letters=atText.split('');var n=letters.length;
+  var edEl=document.getElementById('at-editor');
+  var pvEl=document.getElementById('at-preview');
+  if(!n){
+    edEl.innerHTML='<span style="color:var(--muted);font-size:.9rem">Entrez un mot ci-dessus</span>';
+    pvEl.innerHTML='';return;
+  }
+  var tw=Math.max(40,Math.min(68,Math.round(560/Math.max(n*1.5,1))));
+  var th=tw+6;var tfs=(tw*0.038).toFixed(2)+'rem';var gw=Math.max(24,Math.round(tw*0.55));
+  var sylIdx=[];var si=0;sylIdx[0]=0;
+  for(var i=1;i<n;i++){if(atSylBreaks.has(i-1))si++;sylIdx[i]=si;}
+  var out='<div class="at-editor-row">';
+  for(var i=0;i<n;i++){
+    var s=sylIdx[i];var c=AT_COLORS[s%AT_COLORS.length];var bg=AT_BG[s%AT_BG.length];
+    out+='<span class="at-tile" style="width:'+tw+'px;height:'+th+'px;font-size:'+tfs+';color:'+c+';border-color:'+c+';background:'+bg+'">'+atEsc(letters[i])+'</span>';
+    if(i<n-1){
+      var gc='at-gap'+(atSylBreaks.has(i)?' syl':atDigraphs.has(i)?' dg':'');
+      out+='<span class="'+gc+'" style="width:'+gw+'px;height:'+th+'px;" onclick="atTapGap('+i+')"></span>';
+    }
+  }
+  out+='</div>';
+  edEl.innerHTML=out;pvEl.innerHTML=atBuildDisplay(false);
+}
+function atBuildDisplay(bigFs){
+  var letters=atText.split('');var n=letters.length;if(!n)return '';
+  var syllables=[];var start=0;
+  for(var i=0;i<n-1;i++){if(atSylBreaks.has(i)){syllables.push({s:start,e:i});start=i+1;}}
+  syllables.push({s:start,e:n-1});
+  var out='';
+  syllables.forEach(function(syl,si){
+    var color=AT_COLORS[si%AT_COLORS.length];
+    out+='<span class="at-syl" style="color:'+color+'">';
+    var i=syl.s;
+    while(i<=syl.e){
+      if(i<syl.e&&atDigraphs.has(i)){
+        var dgS=i;while(i<syl.e&&atDigraphs.has(i))i++;
+        var dgH='';for(var j=dgS;j<=i;j++)dgH+='<span class="at-dl">'+atEsc(letters[j])+'</span>';
+        out+='<span class="at-dg"><span class="at-dg-letters">'+dgH+'</span><span class="at-dg-arc"></span></span>';i++;
+      }else{out+='<span class="at-dl">'+atEsc(letters[i])+'</span>';i++;}
+    }
+    out+='</span>';
+    if(si<syllables.length-1)out+='<span class="at-syl-sep"></span>';
+  });
+  return out;
+}
+function atShowFullScreen(){
+  if(!atText)return;
+  var n=atText.length;var fs=Math.max(5,Math.min(18,Math.round(85/Math.max(n*0.68,1))));
+  var el=document.getElementById('at-fs-word');
+  el.style.fontSize=fs+'vw';el.innerHTML=atBuildDisplay(true);
+  showView('at-fs');
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});
+}
+function atQuitterFs(){
+  if(document.exitFullscreen&&document.fullscreenElement)document.exitFullscreen().catch(function(){});
+  showView('at-config');
+}
+
 </script>
 
 <!-- ═══ HALLOWEEN CONFIG ═══ -->
@@ -1546,6 +1744,44 @@ function hwQuitter(){
       <button class="hw-sbtn sec" onclick="hwQuitter()">⬅ Quitter</button>
     </div>
   </div>
+</div>
+
+
+<!-- ═══ ANNOTATION TEXTE CONFIG ═══ -->
+<div id="at-config">
+  <button class="btn-home" onclick="showView('home')">⬅ Accueil</button>
+  <div style="max-width:720px;margin:0 auto;padding:60px 18px 60px;">
+    <div class="at-title">✏️ Annoter un mot</div>
+    <p class="at-sub">Marquez les syllabes et les digraphes pour les afficher en grand sur le TNI</p>
+    <div class="at-inp-row">
+      <input type="text" id="at-input" placeholder="Écrivez un mot…" onkeydown="if(event.key==='Enter')atAnalyse()">
+      <button onclick="atAnalyse()">→ Analyser</button>
+    </div>
+    <div class="at-modes">
+      <button class="at-mode-btn on" id="at-btn-syl" onclick="atSetMode('syllabe')">🎨 Marquer les syllabes</button>
+      <button class="at-mode-btn" id="at-btn-dg" onclick="atSetMode('digraphe')">⌢ Marquer les digraphes</button>
+    </div>
+    <div class="at-hint" id="at-hint">Tapez entre les lettres pour placer les coupures de syllabes</div>
+    <div class="section" style="padding:0;">
+      <div class="at-editor-wrap">
+        <div id="at-editor"><span style="color:var(--muted);font-size:.9rem">Entrez un mot ci-dessus</span></div>
+      </div>
+    </div>
+    <div class="section" style="padding:0 0 20px;">
+      <h2 style="margin-bottom:10px;">👁️ Aperçu</h2>
+      <div class="at-preview-wrap"><div id="at-preview"></div></div>
+    </div>
+    <div class="at-launch-row">
+      <button class="at-btn-reset" onclick="atReset()">🔄 Effacer les marques</button>
+      <button class="at-btn-launch" onclick="atShowFullScreen()">🖥️ Afficher en grand</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ANNOTATION TEXTE PLEIN ÉCRAN ═══ -->
+<div id="at-fs">
+  <div id="at-fs-word"></div>
+  <button id="at-btn-fs-quit" onclick="atQuitterFs()">✕ Fermer</button>
 </div>
 
 </body>
