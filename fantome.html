@@ -271,12 +271,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
 .at-launch-row{display:flex;gap:12px;justify-content:center;}
 .at-btn-launch{padding:15px 44px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .at-btn-reset{padding:15px 24px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;font-family:inherit;}
-#at-fs{position:fixed;inset:0;background:#0a0e17;z-index:200;flex-direction:column;align-items:center;justify-content:center;}
+#at-fs{display:none;position:fixed;inset:0;background:#0a0e17;z-index:200;flex-direction:column;align-items:center;justify-content:center;}
 #at-fs-word{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:0 24px;}
 #at-fs-word .at-syl-sep{width:0.25em;}
 #at-fs-word .at-dg-arc{border-width:0.055em;height:0.2em;border-radius:0 0 60px 60px;margin:0.06em 0.02em 0;}
 #at-btn-fs-quit{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 16px;color:#aaa;cursor:pointer;font-family:inherit;font-size:.85rem;}
 #at-btn-fs-quit:hover,#at-btn-fs-quit:active{color:#fff;}
+
+
+/* ── Syllabes en couleur dans les exercices ── */
+#syllabe .at-dg-arc{border-width:0.065em;height:0.18em;border-radius:0 0 40px 40px;margin:0.04em 0.02em 0;}
+#syllabe .at-syl-sep{width:0.12em;}
+.hw-item .at-dg-arc,.hw-chip .at-dg-arc{border-width:0.07em;height:0.18em;border-radius:0 0 40px 40px;margin:0.04em 0.02em 0;}
+.hw-item .at-syl-sep,.hw-chip .at-syl-sep{width:0.08em;}
+.hw-item .at-syl,.hw-chip .at-syl{display:inline-flex;align-items:flex-end;}
+.syl-toggle{padding:12px 24px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;transition:all .2s;width:100%;margin-bottom:12px;display:block;text-align:center;}
+.syl-toggle.actif{border-color:#43a047;color:#43a047;background:rgba(67,160,71,.1);}
 
 </style>
 </head>
@@ -302,15 +312,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
       <div class="home-card-name">Lecture de Mots</div>
       <div class="home-card-desc">Lire des mots par niveau — mêmes animations et mode auto</div>
     </div>
+    <div class="home-card" style="border-color:rgba(92,156,255,.3);" onclick="showView('at-config')">
+      <span class="home-card-icon">✏️</span>
+      <div class="home-card-name">Annoter un mot</div>
+      <div class="home-card-desc">Marquer syllabes et digraphes — affichage plein écran sur TNI</div>
+    </div>
     <div class="home-card" style="border-color:rgba(249,168,37,.35);background:linear-gradient(135deg,rgba(30,10,5,.4),rgba(15,5,30,.6));" onclick="showView('hw-config')">
       <span class="home-card-icon">🎃</span>
       <div class="home-card-name">La Lumière d’Halloween</div>
       <div class="home-card-desc">Explore l’obscurité à la lampe torche — lettres, syllabes ou mots</div>
-    </div>
-    <div class="home-card" style="border-color:rgba(129,212,250,.3);" onclick="showView('at-config')">
-      <span class="home-card-icon">✏️</span>
-      <div class="home-card-name">Annoter un mot</div>
-      <div class="home-card-desc">Syllabes en couleur et digraphes — affichage plein écran pour le TNI</div>
     </div>
   </div>
 </div>
@@ -352,6 +362,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;heigh
       </div>
     </div>
     <div style="text-align:center;margin-bottom:12px;"><button class="btn-camera" onclick="openCamera('lm')">📷 Photo + OCR → importer des mots</button></div>
+    <button class="syl-toggle" id="lm-syl-toggle" onclick="atToggleSylMode()">🎨 Syllabes en couleur</button>
 <button class="btn-lancer" id="lm-btn-lancer" onclick="lancerLM()" disabled>▶ Lancer</button>
   </div>
 </div>
@@ -1147,7 +1158,7 @@ function renderHeader(){
   else{prenom.textContent="";}
   var dots=document.getElementById("tour-dots");dots.innerHTML="";
   eleves.forEach(e=>{var d=document.createElement("div");d.className="dot"+(e===eleveEnCours?" current":tourFait.includes(e)?" done":"");dots.appendChild(d);});var ml=["Voyelles","Syllabes du jour","Syllabes inversées","Mélange","Mots"],al={rebond:"Rebond 🏀",balade:"Balade 🎈",lettres:"Lettre par lettre ✨",assemble:"Assemblage 🧩",flash:"Flash ⚡"};var meta=currentModule==="lm"?("Lecture de mots — "+lmNivLabels[lmNiveau]):"Leçon : <b>"+PROG[etape].label+"</b><br>"+ml[mode]+(modeJeu?" · 🎮 "+al[animType]:"");document.getElementById("ex-meta").innerHTML=meta;}
-function afficherItem(){if(plAuto)return;var item=pool[Math.floor(Math.random()*pool.length)];if(modeJeu&&currentModule==='pl'){Anim.run(animType,item,animSpeed);return;}if(mode===-1&&currentModule==='lm'&&animType&&document.getElementById('lm-jeu-toggle')){/* normal display */}var el=document.getElementById("syllabe");el.classList.add("flash-out");setTimeout(()=>{el.textContent=item;el.classList.remove("flash-out");ajusterTaille(el,item);},130);}
+function afficherItem(){if(plAuto)return;var item=pool[Math.floor(Math.random()*pool.length)];if(modeJeu&&currentModule==='pl'){Anim.run(animType,item,animSpeed);return;}if(mode===-1&&currentModule==='lm'&&animType&&document.getElementById('lm-jeu-toggle')){/* normal display */}var el=document.getElementById("syllabe");el.classList.add("flash-out");setTimeout(()=>{if(atSylMode){el.innerHTML=atWordRender(item);}else{el.textContent=item;}el.classList.remove("flash-out");ajusterTaille(el,item);},130);}
 function ajusterTaille(el,txt){var len=txt.length,vw=len<=1?38:len<=2?30:len<=3?22:len<=5?16:len<=7?12:9;el.style.fontSize=vw+"vw";var maxH=window.innerHeight*.52;while(el.offsetHeight>maxH&&vw>5){vw--;el.style.fontSize=vw+"vw";}}
 function repondre(b){if(plAuto)plStopAuto();if(eleveEnCours)tourFait.push(eleveEnCours);var fe=document.getElementById("flash-emoji");fe.textContent=b?"⭐":"💪";fe.classList.add("show");setTimeout(()=>{fe.classList.remove("show");nextEleve();},550);}
 function passerEleve(){if(plAuto)plStopAuto();if(eleveEnCours)tourFait.push(eleveEnCours);nextEleve();}
@@ -1158,11 +1169,11 @@ const Anim={
   stop(){if(this._raf){cancelAnimationFrame(this._raf);this._raf=null;}this._touts.forEach(clearTimeout);this._touts=[];this._extra.forEach(el=>{if(el.parentNode)el.parentNode.removeChild(el);});this._extra=[];var syl=document.getElementById("syllabe");syl.style.cssText="";document.getElementById("ex-center").classList.remove("jeu-actif");},
   _t(fn,ms){var t=setTimeout(fn,ms);this._touts.push(t);return t;},
   run(type,mot,speed,onDone){this.stop();document.getElementById("ex-center").classList.add("jeu-actif");this[type](mot,speed,onDone);},freeze(){if(this._raf){cancelAnimationFrame(this._raf);this._raf=null;}this._touts.forEach(clearTimeout);this._touts=[];var syl=document.getElementById("syllabe");syl.style.transition="none";},
-  rebond(mot,speed){var syl=document.getElementById("syllabe");syl.style.opacity='1';syl.textContent=mot;var sz=mot.length<=2?20:mot.length<=4?15:11;syl.style.fontSize=sz+"vw";syl.style.transition="none";syl.style.color="#fff";var x=15,y=15,spd=.06+(speed-1)*.08,vx=spd*(Math.random()>.5?1:-1),vy=spd*.75*(Math.random()>.5?1:-1);var frame=()=>{x+=vx;y+=vy;if(x>=78){x=78;vx=-Math.abs(vx);}if(x<=0){x=0;vx=Math.abs(vx);}if(y>=72){y=72;vy=-Math.abs(vy);}if(y<=0){y=0;vy=Math.abs(vy);}syl.style.left=x+"%";syl.style.top=y+"%";this._raf=requestAnimationFrame(frame);};syl.style.left=x+"%";syl.style.top=y+"%";this._raf=requestAnimationFrame(frame);},
-  balade(mot,speed){var syl=document.getElementById("syllabe");syl.style.opacity='1';syl.textContent=mot;var sz=mot.length<=2?22:mot.length<=4?17:13,dur=1.2/speed;syl.style.fontSize=sz+"vw";syl.style.transition="left "+dur+"s cubic-bezier(.4,0,.2,1),top "+dur+"s cubic-bezier(.4,0,.2,1)";syl.style.color="#fff";syl.style.left="35%";syl.style.top="40%";var ms=Math.round(2800/speed),move=()=>{syl.style.left=(4+Math.random()*74)+"%";syl.style.top=(5+Math.random()*68)+"%";this._touts.push(setTimeout(move,ms));};this._t(move,400);},
+  rebond(mot,speed){var syl=document.getElementById("syllabe");syl.style.opacity='1';if(atSylMode){syl.innerHTML=atWordRender(mot);}else{syl.textContent=mot;}var sz=mot.length<=2?20:mot.length<=4?15:11;syl.style.fontSize=sz+"vw";syl.style.transition="none";syl.style.color="#fff";var x=15,y=15,spd=.06+(speed-1)*.08,vx=spd*(Math.random()>.5?1:-1),vy=spd*.75*(Math.random()>.5?1:-1);var frame=()=>{x+=vx;y+=vy;if(x>=78){x=78;vx=-Math.abs(vx);}if(x<=0){x=0;vx=Math.abs(vx);}if(y>=72){y=72;vy=-Math.abs(vy);}if(y<=0){y=0;vy=Math.abs(vy);}syl.style.left=x+"%";syl.style.top=y+"%";this._raf=requestAnimationFrame(frame);};syl.style.left=x+"%";syl.style.top=y+"%";this._raf=requestAnimationFrame(frame);},
+  balade(mot,speed){var syl=document.getElementById("syllabe");syl.style.opacity='1';if(atSylMode){syl.innerHTML=atWordRender(mot);}else{syl.textContent=mot;}var sz=mot.length<=2?22:mot.length<=4?17:13,dur=1.2/speed;syl.style.fontSize=sz+"vw";syl.style.transition="left "+dur+"s cubic-bezier(.4,0,.2,1),top "+dur+"s cubic-bezier(.4,0,.2,1)";syl.style.color="#fff";syl.style.left="35%";syl.style.top="40%";var ms=Math.round(2800/speed),move=()=>{syl.style.left=(4+Math.random()*74)+"%";syl.style.top=(5+Math.random()*68)+"%";this._touts.push(setTimeout(move,ms));};this._t(move,400);},
   lettres(mot,speed,onDone){var syl=document.getElementById("syllabe"),sz=mot.length<=2?30:mot.length<=4?23:17;syl.style.fontSize=sz+"vw";syl.style.position="absolute";syl.style.left="50%";syl.style.top="50%";syl.style.transform="translate(-50%,-50%)";syl.style.transition="none";syl.style.color="#fff";syl.textContent="";var chars=[...mot],DELAY=700,i=0;var showNext=()=>{i++;syl.textContent=mot.slice(0,i);if(i<chars.length)this._t(showNext,DELAY);else if(onDone)this._t(onDone,450);};this._t(showNext,350);},
   assemble(mot,speed,onDone){var syl=document.getElementById("syllabe");syl.style.display="none";var center=document.getElementById("ex-center"),DUREE=2000,parts=diviserSyllabe(mot),p1=parts[0],p2=parts[1],sz=mot.length<=3?24:mot.length<=5?19:15;var mkEl=(txt,col,side,pos)=>{var el=document.createElement("div");el.style.cssText="position:absolute;font-size:"+sz+"vw;font-weight:900;font-family:'Arial Rounded MT Bold',Arial,sans-serif;color:"+col+";top:50%;transform:translateY(-50%);"+side+":"+pos+"%;transition:"+side+" "+DUREE+"ms cubic-bezier(.25,0,.1,1),opacity "+(DUREE*.3)+"ms ease;";el.textContent=txt;return el;};var g=mkEl(p1,"#ffd54f","left",2);center.appendChild(g);this._extra.push(g);var d=null;if(p2){d=mkEl(p2,"#5c9cff","right",2);center.appendChild(d);this._extra.push(d);}this._t(()=>{g.style.left=(p2?"28":"42")+"%";if(d)d.style.right="28%";this._t(()=>{g.style.opacity="0";if(d)d.style.opacity="0";this._t(()=>{syl.textContent=mot;syl.style.display="";syl.style.position="absolute";syl.style.left="50%";syl.style.top="50%";syl.style.transform="translate(-50%,-50%)";syl.style.fontSize=sz+"vw";syl.style.color="#fff";if(onDone)this._t(onDone,500);},Math.round(DUREE*.3));},DUREE+80);},80);},
-  flash(mot,speed){var syl=document.getElementById("syllabe"),sz=mot.length<=2?32:mot.length<=4?24:18;syl.style.fontSize=sz+"vw";syl.style.position="absolute";syl.style.left="50%";syl.style.top="50%";syl.style.transform="translate(-50%,-50%)";syl.style.transition="opacity .12s";syl.style.color="#fff";syl.textContent=mot;var visible=Math.round(1400/speed),nb=3,count=0;var doFlash=()=>{syl.style.opacity="1";this._t(()=>{syl.style.opacity="0";count++;if(count<nb)this._t(doFlash,400);},visible);};doFlash();}
+  flash(mot,speed){var syl=document.getElementById("syllabe"),sz=mot.length<=2?32:mot.length<=4?24:18;syl.style.fontSize=sz+"vw";syl.style.position="absolute";syl.style.left="50%";syl.style.top="50%";syl.style.transform="translate(-50%,-50%)";syl.style.transition="opacity .12s";syl.style.color="#fff";if(atSylMode){syl.innerHTML=atWordRender(mot);}else{syl.textContent=mot;}var visible=Math.round(1400/speed),nb=3,count=0;var doFlash=()=>{syl.style.opacity="1";this._t(()=>{syl.style.opacity="0";count++;if(count<nb)this._t(doFlash,400);},visible);};doFlash();}
 };
 
 function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
@@ -1273,7 +1284,7 @@ function plAutoCycle(){
   } else {
     var el=document.getElementById("syllabe");
     el.style.opacity="0";
-    setTimeout(function(){el.textContent=item;ajusterTaille(el,item);el.style.transition="opacity .15s";el.style.opacity="1";setTimeout(function(){el.style.transition="";},200);},100);
+    setTimeout(function(){if(atSylMode){el.innerHTML=atWordRender(item);}else{el.textContent=item;}ajusterTaille(el,item);el.style.transition="opacity .15s";el.style.opacity="1";setTimeout(function(){el.style.transition="";},200);},100);
     plAutoTimer=setTimeout(plEatAndNext,PL_DELAYS[plAutoSpd]);
   }
 }
@@ -1403,7 +1414,7 @@ function hwBuildArena(items){
   items.forEach(function(item,i){
     var el=document.createElement('div');
     el.className='hw-item';
-    el.textContent=item.text;
+    if(atSylMode){el.innerHTML=atWordRender(item.text);}else{el.textContent=item.text;}
     el.style.left=positions[i].x+'px';
     el.style.top=positions[i].y+'px';
     el.style.fontSize=sz;
@@ -1479,13 +1490,13 @@ function hwRenderTargetBar(){
   var chips='';
   if(!hwMulti){
     // 1 seul modèle : 1 puce + compteur de copies trouvées
-    chips='<div class="hw-chip'+(hwFoundCount>=hwTargetCount?' done':'')+'">'+hwTargetWord+'</div>';
+    chips='<div class="hw-chip'+(hwFoundCount>=hwTargetCount?' done':'')+'">'+(atSylMode?atWordRender(hwTargetWord):hwTargetWord)+'</div>';
     chips+='<span style="color:#f9a825;font-size:.9rem;margin-left:4px;opacity:.85;">'+hwFoundCount+' / '+hwTargetCount+'</span>';
   } else {
     // Plusieurs modèles : 1 puce par mot cible
     hwTargetWords.forEach(function(w){
       var done=hwFoundTargets.indexOf(w)>=0;
-      chips+='<div class="hw-chip'+(done?' done':'')+'">'+w+'</div>';
+      chips+='<div class="hw-chip'+(done?' done':'')+'">'+(atSylMode?atWordRender(w):w)+'</div>';
     });
   }
   el.innerHTML=chips;
@@ -1543,6 +1554,22 @@ function hwQuitter(){
 
 
 // MODULE ANNOTATION TEXTE
+
+// Syllabes en couleur — intégration auto dans les exercices (principe Lisible)
+var atSylMode=false;
+function atToggleSylMode(){
+  atSylMode=!atSylMode;
+  ['lm-syl-toggle','hw-syl-toggle'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b){b.classList.toggle('actif',atSylMode);b.textContent=atSylMode?'🎨 Syllabes en couleur — actif ✓':'🎨 Syllabes en couleur';}
+  });
+}
+function atWordRender(word){
+  atText=word;atSylBreaks=new Set();atDigraphs=new Set();
+  atAutoDetect();
+  return atBuildDisplay(false);
+}
+
 var atText='',atMode='syllabe';
 var atSylBreaks=new Set(),atDigraphs=new Set();
 var AT_COLORS=['#e53935','#1565c0','#2e7d32','#ef6c00','#6a1b9a'];
@@ -1720,7 +1747,8 @@ function atQuitterFs(){
       <button class="mode-btn" id="hw-btn-multi2" onclick="hwSetMulti(true)">🔢 Plusieurs modèles + intrus</button>
     </div>
   </div>
-  <div style="padding:24px 0 0;text-align:center;">
+  <div style="padding:16px 0 0;">
+    <button class="syl-toggle" id="hw-syl-toggle" onclick="atToggleSylMode()">🎨 Syllabes en couleur</button>
     <button class="btn-lancer" onclick="hwLancer()">🎃 Entrer dans l’obscurité</button>
   </div>
 </div>
